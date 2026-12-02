@@ -1,0 +1,33 @@
+# ART-22738: the opm client tarballs, shipped through the Konflux push-artifacts-to-cdn pipeline.
+# Built as a container image that carries them under /releases/ (build context: binaries/opm/), only by
+# the binaries-cdn-release job after promote. Image commands and mass rebuilds never load binaries/.
+arches:
+- x86_64
+canonical_builders_from_upstream: false
+content:
+  source:
+    dockerfile: Dockerfile
+    path: binaries/opm
+    git:
+      allow_unprotected_branch: true
+      branch:
+        target: ART-22738-opm-cdn-dryrun
+      url: git@github.com:openshift-priv/ocp-build-data.git
+      url_pull: https://github.com/lgarciaaco/ocp-build-data.git
+      web: https://github.com/lgarciaaco/ocp-build-data
+from:
+  builder:
+  - member: ose-operator-framework-tools
+  - member: ose-operator-framework-tools
+  - member: ose-operator-framework-tools
+  - member: ose-operator-framework-tools
+  stream: rhel9
+konflux:
+  allow_cross_platform_images: true
+  cachi2:
+    enabled: false
+  network_mode: hermetic
+  no_shell: true
+name: openshift/opm-binaries-rhel9
+owners:
+- aos-team-art@redhat.com
